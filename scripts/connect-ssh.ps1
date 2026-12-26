@@ -1,5 +1,5 @@
 param(
-    [string]$HostAlias = "luna",
+    [string]$HostAlias = "x3",
     [string]$Command
 )
 
