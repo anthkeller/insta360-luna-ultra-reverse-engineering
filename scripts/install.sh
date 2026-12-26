@@ -18,20 +18,20 @@ if [ ! -d /sys/kernel/config/usb_gadget/g1 ]; then
     exit 1
 fi
 
-mkdir -p /data/luna-adb /etc/systemd/system
-cp "$REPO_ROOT/device/enable-usb-adb.sh" /data/luna-adb/enable-usb-adb.sh
-cp "$REPO_ROOT/device/luna-root-adbd.service" /etc/systemd/system/luna-root-adbd.service
-cp "$REPO_ROOT/device/luna-usb-adb.service" /etc/systemd/system/luna-usb-adb.service
+mkdir -p /data/x3-adb /etc/systemd/system
+cp "$REPO_ROOT/device/enable-usb-adb.sh" /data/x3-adb/enable-usb-adb.sh
+cp "$REPO_ROOT/device/x3-root-adbd.service" /etc/systemd/system/x3-root-adbd.service
+cp "$REPO_ROOT/device/x3-usb-adb.service" /etc/systemd/system/x3-usb-adb.service
 
-chmod 0755 /data/luna-adb/enable-usb-adb.sh
-chmod 0644 /etc/systemd/system/luna-root-adbd.service
-chmod 0644 /etc/systemd/system/luna-usb-adb.service
+chmod 0755 /data/x3-adb/enable-usb-adb.sh
+chmod 0644 /etc/systemd/system/x3-root-adbd.service
+chmod 0644 /etc/systemd/system/x3-usb-adb.service
 
 systemctl disable --now adbd.service 2>/dev/null || true
 systemctl daemon-reload
-systemctl enable --now luna-root-adbd.service
-systemctl enable --now luna-usb-adb.service
+systemctl enable --now x3-root-adbd.service
+systemctl enable --now x3-usb-adb.service
 
 echo "Persistent root ADB installation complete."
 echo "Wireless endpoint: 192.168.42.1:5555"
-systemctl is-active luna-root-adbd.service luna-usb-adb.service
+systemctl is-active x3-root-adbd.service x3-usb-adb.service
