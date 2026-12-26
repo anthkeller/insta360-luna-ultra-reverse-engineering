@@ -6,8 +6,8 @@ if [ "$(id -u)" -ne 0 ]; then
     exit 1
 fi
 
-systemctl disable --now luna-usb-adb.service 2>/dev/null || true
-systemctl disable --now luna-root-adbd.service 2>/dev/null || true
+systemctl disable --now x3-usb-adb.service 2>/dev/null || true
+systemctl disable --now x3-root-adbd.service 2>/dev/null || true
 
 GADGET=/sys/kernel/config/usb_gadget/g1
 CONFIG="$GADGET/configs/c.1"
@@ -23,9 +23,9 @@ if [ -n "$old_udc" ]; then
     printf '%s' "$old_udc" > "$GADGET/UDC" 2>/dev/null || true
 fi
 
-rm -f /etc/systemd/system/luna-root-adbd.service
-rm -f /etc/systemd/system/luna-usb-adb.service
-rm -rf /data/luna-adb
+rm -f /etc/systemd/system/x3-root-adbd.service
+rm -f /etc/systemd/system/x3-usb-adb.service
+rm -rf /data/x3-adb
 
 systemctl daemon-reload
 systemctl enable adbd.service 2>/dev/null || true
