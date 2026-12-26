@@ -1,5 +1,5 @@
 [Unit]
-Description=Luna Ultra persistent root ADB daemon
+Description=X3 persistent root ADB daemon
 After=usb.service leprop.service ins_bbd.service
 Wants=usb.service
 Conflicts=adbd.service
