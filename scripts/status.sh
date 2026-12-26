@@ -2,8 +2,8 @@
 set -u
 
 echo "Service state"
-systemctl is-enabled luna-root-adbd.service luna-usb-adb.service 2>/dev/null || true
-systemctl is-active luna-root-adbd.service luna-usb-adb.service 2>/dev/null || true
+systemctl is-enabled x3-root-adbd.service x3-usb-adb.service 2>/dev/null || true
+systemctl is-active x3-root-adbd.service x3-usb-adb.service 2>/dev/null || true
 
 echo
 echo "ADB properties"
