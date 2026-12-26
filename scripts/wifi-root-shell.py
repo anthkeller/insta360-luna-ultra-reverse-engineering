@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Open a temporary root shell through the Luna Ultra INSGUI bridge."""
+"""Open a temporary root shell through the X3 INSGUI bridge."""
 
 from __future__ import annotations
 
@@ -107,9 +107,9 @@ def interactive_shell(shell: socket.socket) -> None:
 
 def run_command(shell: socket.socket, command: str, timeout: float) -> int:
     """Run one command, print its output, and close the temporary shell."""
-    marker = b"__LUNA_WIFI_SHELL_DONE__"
+    marker = b"__X3_WIFI_SHELL_DONE__"
     shell.settimeout(timeout)
-    shell.sendall(command.encode() + b"; printf '\n__LUNA_WIFI_SHELL_DONE__\n'; exit\n")
+    shell.sendall(command.encode() + b"; printf '\n__X3_WIFI_SHELL_DONE__\n'; exit\n")
     output = bytearray()
 
     try:
@@ -132,7 +132,7 @@ def run_command(shell: socket.socket, command: str, timeout: float) -> int:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Open a temporary root shell over Luna Ultra Wi-Fi."
+        description="Open a temporary root shell over X3 Wi-Fi."
     )
     parser.add_argument("--camera", default=DEFAULT_CAMERA)
     parser.add_argument("--control-port", type=int, default=DEFAULT_CONTROL_PORT)
