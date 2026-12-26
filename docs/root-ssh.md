@@ -1,6 +1,6 @@
 # Persistent Root SSH
 
-This document describes the root SSH configuration currently installed on the analyzed Luna Ultra.
+This document describes the root SSH configuration currently installed on the analyzed X3.
 
 If SSH has not been installed yet, first obtain a temporary root shell using the [Wi-Fi bootstrap procedure](wifi-root-shell.md). That temporary shell is the initial installation channel for persistent SSH and ADB.
 
@@ -9,24 +9,24 @@ If SSH has not been installed yet, first obtain a temporary root shell using the
 Connect the computer to the camera Wi-Fi, then run:
 
 ```sh
-ssh luna
+ssh x3
 ```
 
 The local alias resolves to:
 
 ```sshconfig
-Host luna luna-ultra
+Host x3 x3
     HostName 192.168.42.1
     User root
-    IdentityFile C:/Users/derri/.ssh/luna_ultra_root_ed25519
+    IdentityFile C:/Users/AJK857/.ssh/x3_root_ed25519
     IdentitiesOnly yes
-    UserKnownHostsFile C:/Users/derri/.ssh/luna_ultra_known_hosts
+    UserKnownHostsFile C:/Users/AJK857/.ssh/x3_known_hosts
 ```
 
 The equivalent command without an alias is:
 
 ```sh
-ssh -i ~/.ssh/luna_ultra_root_ed25519 root@192.168.42.1
+ssh -i ~/.ssh/x3_root_ed25519 root@192.168.42.1
 ```
 
 Expected result:
@@ -41,8 +41,8 @@ hostname: pineapple
 The tested client key is a dedicated Ed25519 key:
 
 ```text
-Private key: C:\Users\derri\.ssh\luna_ultra_root_ed25519
-Public key:  C:\Users\derri\.ssh\luna_ultra_root_ed25519.pub
+Private key: C:\Users\derri\.ssh\x3_root_ed25519
+Public key:  C:\Users\derri\.ssh\x3_root_ed25519.pub
 Fingerprint: SHA256:fTOkjEVB/wfafb4r/w4dMzU4M3fTPdaOLfY8zMUyL5w
 ```
 
@@ -62,7 +62,7 @@ The bundled OpenSSH listener therefore cannot complete a client connection. The 
 Installed layout:
 
 ```text
-/data/luna-ssh/
+/data/x3-ssh/
 |-- alpine/
 |   |-- lib/ld-musl-aarch64.so.1
 |   |-- lib/libc.musl-aarch64.so.1
@@ -79,12 +79,12 @@ The packages were sourced from the official Alpine aarch64 `latest-stable/main` 
 
 ## systemd service
 
-The installed unit is included at [`device/luna-root-ssh.service`](../device/luna-root-ssh.service).
+The installed unit is included at [`device/x3-root-ssh.service`](../device/x3-root-ssh.service).
 
 Runtime command:
 
 ```text
-dropbear -F -E -s -g -p 0.0.0.0:22 -r /data/luna-ssh/dropbear_ed25519_host_key
+dropbear -F -E -s -g -p 0.0.0.0:22 -r /data/x3-ssh/dropbear_ed25519_host_key
 ```
 
 Important flags:
@@ -101,9 +101,9 @@ Important flags:
 Check the service:
 
 ```sh
-systemctl is-enabled luna-root-ssh.service
-systemctl is-active luna-root-ssh.service
-systemctl status luna-root-ssh.service --no-pager
+systemctl is-enabled x3-root-ssh.service
+systemctl is-active x3-root-ssh.service
+systemctl status x3-root-ssh.service --no-pager
 ```
 
 The verified state is `enabled` and `active`.
@@ -131,16 +131,16 @@ Permissions should be:
 Generate a new key on that computer:
 
 ```sh
-ssh-keygen -t ed25519 -f ~/.ssh/luna_ultra_root_ed25519 -C luna-ultra-root
+ssh-keygen -t ed25519 -f ~/.ssh/x3_root_ed25519 -C x3-root
 ```
 
 Use an existing trusted SSH or root ADB session to append the new public key:
 
 ```sh
 adb connect 192.168.42.1:5555
-adb -s 192.168.42.1:5555 push ~/.ssh/luna_ultra_root_ed25519.pub /tmp/luna_new_key.pub
+adb -s 192.168.42.1:5555 push ~/.ssh/x3_root_ed25519.pub /tmp/x3_new_key.pub
 adb -s 192.168.42.1:5555 shell \
-  'cat /tmp/luna_new_key.pub >> /data/root/.ssh/authorized_keys && chmod 600 /data/root/.ssh/authorized_keys'
+  'cat /tmp/x3_new_key.pub >> /data/root/.ssh/authorized_keys && chmod 600 /data/root/.ssh/authorized_keys'
 ```
 
 Do not copy a private key through ADB or commit it to Git.
@@ -156,8 +156,8 @@ This Dropbear deployment does not expose the SFTP server path expected by curren
 Use legacy SCP mode instead:
 
 ```sh
-scp -O local-file luna:/data/root/
-scp -O luna:/data/root/remote-file .
+scp -O local-file x3:/data/root/
+scp -O x3:/data/root/remote-file .
 ```
 
 ADB is also suitable for file transfer:
@@ -176,7 +176,7 @@ Use root ADB to check the service and listener:
 ```sh
 adb connect 192.168.42.1:5555
 adb -s 192.168.42.1:5555 shell \
-  'systemctl restart luna-root-ssh.service; netstat -lntp | grep :22'
+  'systemctl restart x3-root-ssh.service; netstat -lntp | grep :22'
 ```
 
 ### Permission denied
@@ -193,7 +193,7 @@ adb -s 192.168.42.1:5555 shell \
 The dedicated known-hosts file can be reset with:
 
 ```sh
-ssh-keygen -R 192.168.42.1 -f ~/.ssh/luna_ultra_known_hosts
+ssh-keygen -R 192.168.42.1 -f ~/.ssh/x3_known_hosts
 ```
 
 Reconnect only after confirming that the host key change was expected.
@@ -201,7 +201,7 @@ Reconnect only after confirming that the host key change was expected.
 ### Service logs
 
 ```sh
-journalctl -u luna-root-ssh.service --no-pager -n 100
+journalctl -u x3-root-ssh.service --no-pager -n 100
 ```
 
 Some firmware builds do not retain a full systemd journal. In that case, restart the service and inspect `systemctl status` immediately.
