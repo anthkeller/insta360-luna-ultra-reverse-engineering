@@ -1,11 +1,11 @@
 [Unit]
-Description=Keep ADB enabled in the Luna Ultra USB gadget
-After=usb.service luna-root-adbd.service
-Requires=luna-root-adbd.service
+Description=Keep ADB enabled in the XR USB gadget
+After=usb.service x3-root-adbd.service
+Requires=x3-root-adbd.service
 
 [Service]
 Type=simple
-ExecStart=/data/luna-adb/enable-usb-adb.sh
+ExecStart=/data/x3-adb/enable-usb-adb.sh
 Restart=always
 RestartSec=2
 
