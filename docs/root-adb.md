@@ -30,20 +30,20 @@ persist.adb.tcp.port=5555
 
 The vendor `adbd.service` starts `/sbin/launch_adbd`. That script waits for `/dev/shm/ins_bbd_adb_shm.ins_shm` and only launches ADB when the shared-memory status is exactly `activate`. If the flag is unavailable or reports another state, the service exits and can hit the systemd start limit.
 
-The custom `luna-root-adbd.service` bypasses that gate and starts `/sbin/adbd` directly after setting the root and TCP properties.
+The custom `x3-root-adbd.service` bypasses that gate and starts `/sbin/adbd` directly after setting the root and TCP properties.
 
 ## Persistent services
 
 ```text
-luna-root-adbd.service
-luna-usb-adb.service
+x3-root-adbd.service
+x3-usb-adb.service
 ```
 
 Check them with:
 
 ```sh
-systemctl is-enabled luna-root-adbd.service luna-usb-adb.service
-systemctl is-active luna-root-adbd.service luna-usb-adb.service
+systemctl is-enabled x3-root-adbd.service x3-usb-adb.service
+systemctl is-active x3-root-adbd.service x3-usb-adb.service
 ```
 
 The tested state is `enabled` and `active` for both services.
